@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>10-20</title>
+<style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #f5f5f5; color: #333; }
+        #app { max-width: 600px; margin: 0 auto; background: #fff; min-height: 100vh; padding-bottom: 30px; box-shadow: 0 0 10px rgba(0,0,0,0.05); overflow: hidden; }
+        .mod { padding: 0 15px; margin-top: 15px; }
+        
+        .mod-img img { width: 100%; border-radius: 8px; display: block; }
+        .mod-text-box { margin: 15px; border: 2px dashed #f56c6c; padding: 15px; border-radius: 4px; text-align: center; color: #f56c6c; font-size: 16px; font-weight: bold; line-height: 1.8; word-break: break-all; }
+        
+        .mod-step { display: flex; align-items: center; justify-content: space-between; gap: 4px; background: #fff; }
+        .step-item { flex: 1; background: #ffebeb; color: #ff5000; font-size: 13px; font-weight: bold; text-align: center; padding: 12px 0; position: relative; }
+        .step-item:first-child { clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%); padding-right: 12px; }
+        .step-item:nth-child(2) { clip-path: polygon(12px 50%, 0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%); padding-left: 12px; padding-right: 12px; }
+        .step-item:last-child { clip-path: polygon(12px 50%, 0 0, 100% 0, 100% 100%, 0 100%); padding-left: 12px; }
+        
+        .mod-btn { display: block; width: 100%; padding: 14px; text-align: center; border-radius: 50px; font-size: 16px; font-weight: bold; border: none; cursor: pointer; color: #fff; text-decoration: none; }
+        .mod-btn.copy { background: linear-gradient(90deg, #ff8e00, #ff5000); box-shadow: 0 4px 10px rgba(255, 80, 0, 0.3); }
+        .mod-btn.link { background: linear-gradient(90deg, #ff5b5b, #e53935); box-shadow: 0 4px 10px rgba(229, 57, 53, 0.3); }
+        
+        .mod-flex-btns { display: flex; gap: 10px; justify-content: space-between; }
+        .mod-flex-btns .mod-btn { margin: 0; flex: 1; padding: 12px 5px; }
+        .mod-flex-btns.triple .mod-btn { font-size: 13px; padding: 12px 2px; }
+
+        #toast { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,0.8); color: #fff; padding: 12px 24px; border-radius: 6px; font-size: 15px; display: none; z-index: 1000; text-align: center; }
+        </style>
+</head>
+<body>
+<div id="app"><div class="mod-text-box"><p style="margin: 15px 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; outline: none; line-height: 1.5; color: rgb(51, 51, 51); font-family: &quot;Microsoft YaHei&quot;; font-size: 14px; font-weight: 400; white-space-collapse: preserve; background-color: rgb(255, 255, 255);"><span style="margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; outline: none; color: rgb(255, 77, 79); font-size: 16px;"><span style="margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; font-weight: bolder; outline: none;">下方三个都能做&nbsp;可以两个都做，也可以只选一个</span></span></p><p style="margin: 15px 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; outline: none; line-height: 1.5; color: rgb(51, 51, 51); font-family: &quot;Microsoft YaHei&quot;; font-size: 14px; font-weight: 400; white-space-collapse: preserve; background-color: rgb(255, 255, 255);"><span style="margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; outline: none; color: rgb(255, 77, 79); font-size: 16px;"><span style="margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; font-weight: bolder; outline: none;">选择App复制下载地址后进入下载app</span></span></p><p style="margin: 15px 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; outline: none; line-height: 1.5; color: rgb(51, 51, 51); font-family: &quot;Microsoft YaHei&quot;; font-size: 14px; font-weight: 400; white-space-collapse: preserve; background-color: rgb(255, 255, 255);"><span style="margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; outline: none; color: rgb(0, 0, 0); font-size: 16px;"><span style="margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; font-weight: bolder; outline: none;">（做一个给一个&nbsp;两个都做给两次6.66）</span></span></p></div>
+<div class="mod-text-box"><p style="margin: 15px 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; outline: none; line-height: 1.5; color: rgb(51, 51, 51); font-family: &quot;Microsoft YaHei&quot;; font-size: 14px; font-weight: 400; white-space-collapse: preserve; background-color: rgb(255, 255, 255);"><span style="margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; outline: none; color: rgb(225, 60, 57); font-size: 16px;"><span style="margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; font-weight: bolder; outline: none;">下载的app为：</span></span></p><p style="margin: 15px 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; outline: none; line-height: 1.5; color: rgb(51, 51, 51); font-family: &quot;Microsoft YaHei&quot;; font-size: 14px; font-weight: 400; white-space-collapse: preserve; background-color: rgb(255, 255, 255);"><span style="margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; outline: none; color: rgb(29, 57, 196);"><span style="margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; font-weight: bolder; outline: none;">【赏帮赚】App</span></span><span style="margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; font-weight: bolder; outline: none;">&nbsp;&nbsp;</span><span style="margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; outline: none; color: rgb(9, 109, 217);"><span style="margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; font-weight: bolder; outline: none;">【趣闲赚】App&nbsp;&nbsp;</span></span><span style="margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; outline: none; color: rgb(0, 58, 140);"><span style="margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; font-weight: bolder; outline: none;">【乐助客】App</span></span></p><p style="margin: 15px 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; outline: none; line-height: 1.5; color: rgb(51, 51, 51); font-family: &quot;Microsoft YaHei&quot;; font-size: 14px; font-weight: 400; white-space-collapse: preserve; background-color: rgb(255, 255, 255);"><span style="margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; outline: none; color: rgb(0, 0, 0);"><span style="margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; font-weight: bolder; outline: none;">由于限制&nbsp;无法在qq里直接打开请点击下方按钮&nbsp;</span></span></p><p style="margin: 15px 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; outline: none; line-height: 1.5; color: rgb(51, 51, 51); font-family: &quot;Microsoft YaHei&quot;; font-size: 14px; font-weight: 400; white-space-collapse: preserve; background-color: rgb(255, 255, 255);"><span style="margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; outline: none; color: rgb(207, 19, 34);"><span style="margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; font-weight: bolder; outline: none;">复制下载地址&nbsp;粘贴到浏览器打开下载</span></span></p></div>
+<div class="mod mod-flex-btns triple">
+    <button class="mod-btn copy" onclick="copyText('https://revjx.appsbz.cn/?code=2064406')">赏帮赚下载</button>
+    <button class="mod-btn copy" onclick="copyText('https://hydx.lianqukj.com/bwcno')">趣闲赚下载</button>
+    <button class="mod-btn copy" onclick="copyText('https://app.qbkj.cc/#/pages/download/download?invitecode=cnA4VUd4T2lGcUZJMWs5U0V4ZlFtUT09&ext=0')">乐助客下载</button>
+</div>
+<div class="mod mod-step"><div class="step-item">点击“下载”</div><div class="step-item">打开【浏览器】</div><div class="step-item">粘贴到浏览器打开</div></div>
+<div class="mod mod-img"><img src="https://superpage.assets.haodanku.com/image/Fs3kbTpG8nJXy_JRJOdEFL5vQX_d_600?cid=Tr3cXL"></div>
+<div class="mod-text-box"><div>领取6.66 和提现10-20流程：</div><div>下载app 登陆进去&nbsp; 点首页&nbsp; 完成新人奖励&nbsp; 即可</div><div>任务超简单&nbsp; 几分钟搞定❗️❗️❗️</div></div>
+<div class="mod mod-img"><img src="https://superpage.assets.haodanku.com/image/Fs3ritPlH52EQoi1iVVnjsHz5KN4_600?cid=Tr3cXL"></div>
+<div class="mod-text-box"><div>注意：&nbsp;</div><div>注意看一下邀请人 别白做了 三个APP都可以做一遍</div><div>如果显示未绑定：可以进行绑定，也可以有效</div><div>赏帮赚app绑定码：2064406</div><div>趣闲赚app请绑定码：6178541</div><div>乐助客app请绑定码：DUE3PLK6</div></div>
+<div class="mod mod-img"><img src="https://superpage.assets.haodanku.com/image/FggJamyyk_kWg3D4yS141Y1cspEq_600?cid=Tr3cXL"></div>
+<div class="mod-text-box"><p style="margin: 15px 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; outline: none; line-height: 1.5; color: rgb(51, 51, 51); font-family: &quot;Microsoft YaHei&quot;; font-size: 14px; font-weight: 400; white-space-collapse: preserve; background-color: rgb(255, 255, 255);"><span style="margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; outline: none; color: rgb(225, 60, 57); font-size: 16px;"><span style="margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; font-weight: bolder; outline: none;">完成新人任务后截图联系我微信领6.66元红包</span></span></p><p style="margin: 15px 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; outline: none; line-height: 1.5; color: rgb(51, 51, 51); font-family: &quot;Microsoft YaHei&quot;; font-size: 14px; font-weight: 400; white-space-collapse: preserve; background-color: rgb(255, 255, 255);"><span style="margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; outline: none; color: rgb(225, 60, 57); font-size: 16px;"><span style="margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; font-weight: bolder; outline: none;">?完成提现以及新手任务看过来?</span></span></p><p style="margin: 15px 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; outline: none; line-height: 1.5; color: rgb(51, 51, 51); font-family: &quot;Microsoft YaHei&quot;; font-size: 14px; font-weight: 400; white-space-collapse: preserve; background-color: rgb(255, 255, 255);"><span style="margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; outline: none; color: rgb(225, 60, 57); font-size: 16px;"><span style="margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; font-weight: bolder; outline: none;">凡是完成的少爷们截图+id联系我</span></span></p><p style="margin: 15px 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; outline: none; line-height: 1.5; color: rgb(51, 51, 51); font-family: &quot;Microsoft YaHei&quot;; font-size: 14px; font-weight: 400; white-space-collapse: preserve; background-color: rgb(255, 255, 255);"><span style="margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; outline: none; color: rgb(225, 60, 57); font-size: 16px;"><span style="margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; font-weight: bolder; outline: none;">领取6.66元现金奖励</span></span></p><p style="margin: 15px 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; outline: none; line-height: 1.5; color: rgb(51, 51, 51); font-family: &quot;Microsoft YaHei&quot;; font-size: 14px; font-weight: 400; white-space-collapse: preserve; background-color: rgb(255, 255, 255);"><span style="margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; outline: none; color: rgb(225, 60, 57); font-size: 16px;"><span style="margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; font-weight: bolder; outline: none;">微信：mo4955203</span></span></p><p style="margin: 15px 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; outline: none; line-height: 1.5; color: rgb(51, 51, 51); font-family: &quot;Microsoft YaHei&quot;; font-size: 14px; font-weight: 400; white-space-collapse: preserve; background-color: rgb(255, 255, 255);"><span style="margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; outline: none; color: rgb(225, 60, 57); font-size: 16px;"><span style="margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; box-sizing: border-box; font-weight: bolder; outline: none;">或者QQ：11599220</span></span></p></div>
+<div class="mod mod-img"><img src="https://superpage.assets.haodanku.com/image/Frso0IfpAsQ75vOBAcKdMBKb_DHE_600?cid=Tr3cXL"></div>
+<div class="mod mod-img"><img src="https://superpage.assets.haodanku.com/image/FqGca0N_qoBf-0qdfN3fmLTQ20V9_600?cid=Tr3cXL"></div>
+</div>
+<div id="toast">提示信息</div>
+<script>
+function copyText(text) {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+        document.execCommand('copy');
+        showToast('✅ 复制成功，请粘贴浏览器打开！');
+    } catch (err) {
+        showToast('❌ 复制失败，请手动尝试');
+    }
+    document.body.removeChild(textarea);
+}
+function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.innerText = msg;
+    toast.style.display = 'block';
+    setTimeout(() => { toast.style.display = 'none'; }, 2000);
+}
+</script>
+</body>
+</html>
